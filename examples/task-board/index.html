@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>SIC Task Board — Read-Only Base Mainnet Viewer</title>
+  <link rel="stylesheet" href="./styles.css">
+</head>
+<body>
+  <main class="wrap">
+    <header class="header">
+      <div>
+        <div class="title-row">
+          <h1>SIC Escrow Task Board</h1>
+          <span class="badge-readonly">Read-Only · Base Mainnet</span>
+          <span id="version-badge" class="badge-readonly">Loading...</span>
+        </div>
+        <p class="subtitle">Live on-chain state from SICEscrow without wallet connection, keys, or backend.</p>
+        <div class="contract-bar">
+          <span>Contract: <a id="contract-link" class="mono" target="_blank" rel="noopener noreferrer">0x6a156bb17046cb941b79ac7691b242163f98a472</a></span>
+          <button id="copy-contract" type="button" class="btn btn-mini">Copy</button>
+        </div>
+      </div>
+      <div>
+        <button id="refresh-btn" type="button" class="btn btn-primary">Refresh</button>
+      </div>
+    </header>
+
+    <section class="stats-grid" aria-label="Contract metrics">
+      <div class="stat-card">
+        <div class="stat-label">Tasks Indexed</div>
+        <div id="stat-total" class="stat-value">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Active Escrowed / TVL Cap</div>
+        <div id="stat-escrowed" class="stat-value">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">Protocol Fee</div>
+        <div id="stat-fee" class="stat-value">—</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-label">RPC Transport</div>
+        <div id="stat-transport" class="stat-value">—</div>
+      </div>
+    </section>
+
+    <section class="controls" aria-label="RPC configuration and filters">
+      <div class="rpc-row">
+        <label for="rpc-input">Base RPC:</label>
+        <input id="rpc-input" class="rpc-input" type="url" placeholder="https://mainnet.base.org" spellcheck="false">
+        <button id="apply-rpc" type="button" class="btn">Use RPC</button>
+        <button id="reset-rpc" type="button" class="btn">Reset</button>
+      </div>
+      <div class="filter-row">
+        <div id="status-pills" class="pills"></div>
+        <input id="search-input" class="search-input" type="text" placeholder="Filter by task ID, poster, worker, or specHash...">
+      </div>
+    </section>
+
+    <div id="banner-area" aria-live="polite"></div>
+    <section id="tasks-list" class="tasks-list" aria-label="Task list"></section>
+
+    <footer class="footer">
+      <span id="last-updated">Waiting for RPC response...</span>
+      <span>MIT License · Zero tracking · Pure browser read-only client</span>
+    </footer>
+  </main>
+
+  <script src="./abi.js"></script>
+  <script src="./app.js"></script>
+</body>
+</html>
